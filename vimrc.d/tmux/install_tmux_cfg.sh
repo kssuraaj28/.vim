@@ -24,22 +24,12 @@ bind c new-window -c "#{pane_current_path}"
 bind '"' split-window -c "#{pane_current_path}"
 bind % split-window -h -c "#{pane_current_path}"
 
-bind r source-file ~/.tmux.conf
-
 bind h select-pane -L
 bind j select-pane -D 
 bind k select-pane -U
 bind l select-pane -R
 
-bind -n C-h select-pane -L
-bind -n C-j select-pane -D 
-bind -n C-k select-pane -U
-bind -n C-l select-pane -R
-
-bind -n M-h resize-pane -L
-bind -n M-j resize-pane -D 
-bind -n M-k resize-pane -U
-bind -n M-L resize-pane -R
+bind v split-window 'nvim -c Scratch +startinsert'
 
 set -g mouse on
 set -g status-bg black
