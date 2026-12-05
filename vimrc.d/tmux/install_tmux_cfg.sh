@@ -65,6 +65,7 @@ bind j select-pane -D
 bind k select-pane -U
 bind l select-pane -R
 
+# TODO: Don't hardcode nvim
 bind v split-window 'nvim -c Scratch +startinsert'
 
 set -g mouse on
