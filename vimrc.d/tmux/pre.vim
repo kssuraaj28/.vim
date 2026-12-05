@@ -1,11 +1,17 @@
 let s:this_script_dir = fnamemodify(resolve(expand('<sfile>:p')), ':h')
-let s:completion_flag_file = s:this_script_dir . '/.init_complete'
-let s:tmux_cfg_file = '~/.tmux.conf'
+let s:argument_file = s:this_script_dir . '/.argument'
+let s:install_script = s:this_script_dir . '/install_tmux_cfg_new.sh'
+let s:tmux_cfg_output = expand('~/.tmux.conf')
 
-if empty(glob(s:completion_flag_file))
-    execute '!'.s:this_script_dir.'/install_tmux_cfg.sh '.s:tmux_cfg_file.' '.s:completion_flag_file
-    if empty(glob(s:completion_flag_file))
-        echom "Tmux config setup error..."
+" .argument doubles as the "already set up" flag
+if !filereadable(s:argument_file)
+    call writefile([s:tmux_cfg_output],s:argument_file)
+    " Quote for the shell and escape :! specials (%, #, !)
+    let s:sanitized_script = shellescape(s:install_script, 1)
+    execute '!' . s:sanitized_script . ' --safe'
+    " v:shell_error holds the exit code of the last :! command (0 = success)
+    if v:shell_error
+        echom 'Tmux config setup failed. Run ' . s:install_script . ' manually.'
     endif
 endif
 
