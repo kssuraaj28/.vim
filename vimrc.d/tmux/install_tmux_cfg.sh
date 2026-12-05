@@ -102,6 +102,7 @@ bind-key -T copy-mode-vi 'v' send -X begin-selection # start selecting text with
 bind-key -T copy-mode-vi 'y' send -X copy-selection # copy text with "y"
 unbind -T copy-mode-vi MouseDragEnd1Pane # don't exit copy mode after dragging with mouse
 EOF
-echo "bind r source-file \"$tmux_cfg_output\"" >> "$tmux_cfg_output"
+# \; (not ;) keeps display-message part of the binding; a bare ; is a new command
+echo "bind r source-file \"$tmux_cfg_output\" \\; display-message 'Reloaded'" >> "$tmux_cfg_output"
 
 echo "Wrote $tmux_cfg_output"
