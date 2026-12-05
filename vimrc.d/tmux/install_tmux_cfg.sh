@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: install_tmux_cfg_new.sh [--safe]
+# Usage: install_tmux_cfg.sh [--safe]
 # Writes the tmux config to the path stored in <script_dir>/.argument.
 #   --safe  bail out if the target already exists (otherwise ask before overwriting)
 set -e

@@ -1,6 +1,6 @@
 let s:this_script_dir = fnamemodify(resolve(expand('<sfile>:p')), ':h')
 let s:argument_file = s:this_script_dir . '/.argument'
-let s:install_script = s:this_script_dir . '/install_tmux_cfg_new.sh'
+let s:install_script = s:this_script_dir . '/install_tmux_cfg.sh'
 let s:tmux_cfg_output = expand('~/.tmux.conf')
 
 " .argument doubles as the "already set up" flag
