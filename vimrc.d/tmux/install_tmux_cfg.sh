@@ -54,7 +54,6 @@ bind-key C-a send-prefix
 
 # Without -n or -T, bind keys are for the prefix key table
 # With -T Table, you can have a custom table
-# With -r, we mention that the key may repeat
 
 bind c new-window -c "#{pane_current_path}"
 bind '"' split-window -c "#{pane_current_path}"
@@ -65,6 +64,8 @@ bind j select-pane -D
 bind k select-pane -U
 bind l select-pane -R
 
+# With -r, we mention that the key may repeat
+# So, <prefix> <c-h> <c-h> may be used
 bind-key -r 'C-h' 'resize-pane -L'
 bind-key -r 'C-j' 'resize-pane -D'
 bind-key -r 'C-k' 'resize-pane -U'
